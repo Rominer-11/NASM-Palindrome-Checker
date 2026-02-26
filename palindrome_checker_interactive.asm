@@ -48,6 +48,15 @@ _start:
 	
 
 	stringPrompt:
+	; Clear buffer
+	mov eax, t_string
+	clearByte:
+		mov ebx, 0
+		mov [eax], ebx
+		inc eax
+		cmp eax, t_string + b_string - 1
+		jne clearByte
+
 	; Prompts the user for the string
 	mov eax, 4
 	mov ebx, 1
@@ -99,7 +108,17 @@ _start:
 
 		; Compare string to reversed version
 		mov eax, t_string ; Moves address of string to eax
-		mov ebx, t_string + b_string - 1 ; Moves address of end of string to ebx
+	
+		mov ebx, eax	
+		findStringEnd:
+			inc ebx
+			xor cl, cl
+			mov cl, [ebx]
+			mov dl, 0
+			cmp cl, dl
+			jne findStringEnd
+		dec ebx	
+	
 		loopOne:
 			xor cl, cl ; Clear cl
 			xor dl, dl ; Clear dl
